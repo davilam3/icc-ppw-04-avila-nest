@@ -2,7 +2,7 @@ import { Body, Controller, Delete, Get, Param, Patch, Post, Put } from '@nestjs/
 import { UserMapper } from 'src/users/mappers/user.mapper';
 import { CreateProductDto } from '../dtos/create-product.dto';
 import { PartialUpdateProductsDto } from '../dtos/partial-update.dto';
-import { Product } from '../entities/product.entity';
+import { Product } from '../models/products.model';
 import { ProductMapper } from '../mappers/product.mapper';
 import { ProductsService } from '../services/products.service';
 import { UpdateProductDTO } from '../dtos/update-product.dto';
@@ -34,10 +34,10 @@ export class ProductsController {
 
     @Patch(':id')
     partialUpdate(
-        @Param('id') id: string,
+        @Param('id') id: number,
         @Body() dto: PartialUpdateProductsDto
     ) {
-        return this.service.partialUpdate(Number(id), dto);
+        return this.service.partialUpdate(id, dto);
     }
 
     @Delete(':id')

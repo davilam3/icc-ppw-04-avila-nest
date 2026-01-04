@@ -1,8 +1,8 @@
 export class UserResponseDto {
-    id: string;
+    id: number;
     name: string;
     email: string;
-    // createdAt?: Date;
+    createdAt: string;
     // updatedAt?: Date;
 
     // constructor(partial: Partial<UserResponseDto>) {
